@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Libraries\ImGui\include\ImGui\imconfig.h" />
+    <ClInclude Include="..\Libraries\ImGui\include\ImGui\imgui.h" />
+    <ClInclude Include="..\Libraries\ImGui\include\ImGui\imgui_impl_dx11.h" />
+    <ClInclude Include="..\Libraries\ImGui\include\ImGui\imgui_impl_win32.h" />
+    <ClInclude Include="..\Libraries\ImGui\include\ImGui\imgui_internal.h" />
+    <ClInclude Include="..\Libraries\ImGui\include\ImGui\imstb_rectpack.h" />
+    <ClInclude Include="..\Libraries\ImGui\include\ImGui\imstb_textedit.h" />
+    <ClInclude Include="..\Libraries\ImGui\include\ImGui\imstb_truetype.h" />
+    <ClInclude Include="..\Libraries\mjLib\include\mjLib\Console.hpp" />
+    <ClInclude Include="..\Libraries\mjLib\include\mjLib\Logger.hpp" />
+    <ClInclude Include="..\Libraries\mjLib\include\mjLib\mjLib.hpp" />
+    <ClInclude Include="..\Libraries\mjLib\include\mjLib\Process.hpp" />
+    <ClInclude Include="..\Libraries\mjLib\include\mjLib\String.hpp" />
+    <ClInclude Include="Bypass\Manipulation\Bypass.hpp" />
+    <ClInclude Include="Bypass\Manipulation\reg.h" />
+    <ClInclude Include="Bypass\Manipulation\task.hpp" />
+    <ClInclude Include="Cheat.hpp" />
+    <ClInclude Include="Fonts.hpp" />
+    <ClInclude Include="Game.hpp" />
+    <ClInclude Include="GameSDK.hpp" />
+    <ClInclude Include="Items.hpp" />
+    <ClInclude Include="Logo.hpp" />
+    <ClInclude Include="Memory.hpp" />
+    <ClInclude Include="Menu.hpp" />
+    <ClInclude Include="Overlay.hpp" />
+    <ClInclude Include="DrawImGui.hpp" />
+    <ClInclude Include="Ped.hpp" />
+    <ClInclude Include="PrewiewModel.hpp" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="SimpleMath.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Libraries\ImGui\include\ImGui\imgui.cpp" />
+    <ClCompile Include="..\Libraries\ImGui\include\ImGui\imgui_draw.cpp" />
+    <ClCompile Include="..\Libraries\ImGui\include\ImGui\imgui_impl_dx11.cpp" />
+    <ClCompile Include="..\Libraries\ImGui\include\ImGui\imgui_impl_win32.cpp" />
+    <ClCompile Include="..\Libraries\ImGui\include\ImGui\imgui_tables.cpp" />
+    <ClCompile Include="..\Libraries\ImGui\include\ImGui\imgui_widgets.cpp" />
+    <ClCompile Include="Bypass\Manipulation\Bypass.cpp" />
+    <ClCompile Include="Bypass\Manipulation\reg.cpp" />
+    <ClCompile Include="Bypass\Manipulation\task.cpp" />
+    <ClCompile Include="Source.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Cheat.rc" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{F1FB4229-95B7-4FA8-AD27-5B31F66BA2ED}</ProjectGuid>
+    <RootNamespace>mjLib</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IncludePath>$(SolutionDir);$(SolutionDir)Libraries\directx\include;$(SolutionDir)Libraries\xorstr\include;$(SolutionDir)Libraries\imgui\include;$(SolutionDir)Libraries\mjlib\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir);$(SolutionDir)Libraries\directx\lib\x64;$(SolutionDir)Libraries\xorstr\lib\x64;$(SolutionDir)Libraries\imgui\lib\x64;$(SolutionDir)Libraries\mjlib\lib\x64;$(LibraryPath)</LibraryPath>
+    <OutDir>..\Build\$(ProjectName)\</OutDir>
+    <TargetName>CLINE_$(ProjectName)_x64</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS;CURL_STATICLIB</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalDependencies>ntdll.lib;d3d11.lib;d3dx11.lib;d3dx11d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4099 /ignore:4098 /ignore:4244 %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
